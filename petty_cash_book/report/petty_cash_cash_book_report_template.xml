@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_petty_cash_cash_book">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Cash Book Report</h2>
+                        <h4><span t-field="o.name"/> (<span t-field="o.code"/>)</h4>
+                        <table class="table table-sm table-bordered mt-3" style="width: 60%;">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Custodian</strong></td>
+                                    <td><span t-field="o.custodian_id.name"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Initial Fund Amount (Opening Balance)</strong></td>
+                                    <td><span t-field="o.opening_balance" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Total Receipts (Reimbursements)</strong></td>
+                                    <td><span t-field="o.total_receipts" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Total Payments (Expenses)</strong></td>
+                                    <td><span t-field="o.total_payments" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                </tr>
+                                <tr class="table-active">
+                                    <td><strong>Closing Balance</strong></td>
+                                    <td><strong><span t-field="o.closing_balance" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Cash Limit</strong></td>
+                                    <td><span t-field="o.cash_limit" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4 class="mt-4">Reimbursement Breakdown by Source Account</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr><th>Source Account</th><th class="text-end">Total</th></tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="receipt_accounts" t-value="o.voucher_ids.filtered(lambda v: v.state == 'posted' and v.voucher_type == 'replenishment').mapped('source_account_id')"/>
+                                <t t-if="not receipt_accounts">
+                                    <tr><td colspan="2" class="text-muted">No reimbursements posted yet.</td></tr>
+                                </t>
+                                <t t-foreach="receipt_accounts" t-as="acc">
+                                    <tr>
+                                        <td><span t-field="acc.name"/></td>
+                                        <td class="text-end">
+                                            <span t-esc="sum(o.voucher_ids.filtered(lambda v: v.state == 'posted' and v.source_account_id == acc).mapped('amount'))"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <h4 class="mt-4">Expense Breakdown by Category</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr><th>Category</th><th class="text-end">Total</th></tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="categories" t-value="o.voucher_ids.filtered(lambda v: v.state == 'posted' and v.voucher_type == 'expense').mapped('petty_cash_type_id')"/>
+                                <t t-foreach="categories" t-as="cat">
+                                    <tr>
+                                        <td><span t-field="cat.name"/></td>
+                                        <td class="text-end">
+                                            <span t-esc="sum(o.voucher_ids.filtered(lambda v: v.state == 'posted' and v.petty_cash_type_id == cat).mapped('amount'))"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         Daily Transaction Reports — kept strictly separate: expenses and
+         reimbursements are never listed in the same report/view.
+         ================================================================ -->
+    <record id="action_petty_cash_daily_expense" model="ir.actions.act_window">
+        <field name="name">Daily Expense Report</field>
+        <field name="res_model">petty.cash.voucher</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="domain">[('state', '=', 'posted'), ('voucher_type', '=', 'expense')]</field>
+        <field name="context">{'search_default_group_date': 1, 'search_default_filter_posted': 1}</field>
+    </record>
+
+    <record id="action_petty_cash_daily_replenishment" model="ir.actions.act_window">
+        <field name="name">Daily Reimbursement Report</field>
+        <field name="res_model">petty.cash.voucher</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="domain">[('state', '=', 'posted'), ('voucher_type', '=', 'replenishment')]</field>
+        <field name="context">{'search_default_group_date': 1, 'search_default_filter_posted': 1}</field>
+    </record>
+
+    <!-- ================================================================
+         Expense Summary Report (pivot by category)
+         ================================================================ -->
+    <record id="petty_cash_voucher_view_pivot_expense_summary" model="ir.ui.view">
+        <field name="name">petty.cash.voucher.pivot.expense.summary</field>
+        <field name="model">petty.cash.voucher</field>
+        <field name="arch" type="xml">
+            <pivot string="Expense Summary">
+                <field name="petty_cash_type_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_petty_cash_expense_summary" model="ir.actions.act_window">
+        <field name="name">Expense Summary</field>
+        <field name="res_model">petty.cash.voucher</field>
+        <field name="view_mode">pivot,list,graph</field>
+        <field name="domain">[('state', '=', 'posted'), ('voucher_type', '=', 'expense')]</field>
+        <field name="view_id" ref="petty_cash_voucher_view_pivot_expense_summary"/>
+    </record>
+
+    <!-- ================================================================
+         Cash Balance Report (per fund, real-time)
+         ================================================================ -->
+    <record id="petty_cash_fund_view_list_balance_report" model="ir.ui.view">
+        <field name="name">petty.cash.fund.list.balance.report</field>
+        <field name="model">petty.cash.fund</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_below_limit">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="custodian_id"/>
+                <field name="opening_balance" string="Initial Amount"/>
+                <field name="total_receipts" sum="Total Receipts"/>
+                <field name="total_payments" sum="Total Payments"/>
+                <field name="closing_balance" sum="Total Closing"/>
+                <field name="cash_limit"/>
+                <field name="is_below_limit"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_petty_cash_balance_report" model="ir.actions.act_window">
+        <field name="name">Cash Balance Report</field>
+        <field name="res_model">petty.cash.fund</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="petty_cash_fund_view_list_balance_report"/>
+    </record>
+
+    <!-- ================================================================
+         Employee / Custodian-wise Report (pivot by employee / fund)
+         ================================================================ -->
+    <record id="petty_cash_voucher_view_pivot_custodian" model="ir.ui.view">
+        <field name="name">petty.cash.voucher.pivot.custodian</field>
+        <field name="model">petty.cash.voucher</field>
+        <field name="arch" type="xml">
+            <pivot string="Custodian-wise Report">
+                <field name="fund_id" type="row"/>
+                <field name="employee_id" type="row"/>
+                <field name="voucher_type" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_petty_cash_custodian_report" model="ir.actions.act_window">
+        <field name="name">Custodian-wise Report</field>
+        <field name="res_model">petty.cash.voucher</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="domain">[('state', '=', 'posted')]</field>
+        <field name="view_id" ref="petty_cash_voucher_view_pivot_custodian"/>
+    </record>
+
+</odoo>

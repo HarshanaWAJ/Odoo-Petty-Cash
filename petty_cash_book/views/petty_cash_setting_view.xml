@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_petty_cash" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.petty.cash</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='quick_edit_mode']"
+                   position="after">
+                <block title="Petty Cash Management">
+                    <setting string="Petty Cash Journal">
+                        <field name="petty_cash_journal_id"/>
+                    </setting>
+                    <setting string="Petty Cash Account">
+                        <field name="petty_cash_account_id"/>
+                    </setting>
+                    <setting string="Reimbursement Account">
+                        <field name="petty_cash_reimbursement_account_id"/>
+                    </setting>
+                    <setting string="Maximum Reimbursement Amount">
+                        <field name="petty_cash_reimbursement_limit"/>
+                    </setting>
+                    <setting string="Require Receipt for Expense Vouchers" help="Standard documentary-evidence control: expense vouchers cannot be submitted without at least one attached receipt/invoice.">
+                        <field name="petty_cash_require_receipt"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

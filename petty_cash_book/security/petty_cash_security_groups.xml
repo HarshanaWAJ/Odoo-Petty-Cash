@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- ============================================================
+             Groups (role based access)
+             - Officer:      submits vouchers, manages own fund's day to day entries
+             - Accountant:   finance verification, accounting integration, reports
+             - Manager:      approval rights, full visibility, fund configuration
+             - Administrator: full system configuration incl. security & settings
+             Note: category_id and comment fields were removed from res.groups in Odoo 19.
+             ============================================================ -->
+        <record id="group_petty_cash_officer" model="res.groups">
+            <field name="name">Petty Cash Officer</field>
+        </record>
+
+        <record id="group_petty_cash_manager" model="res.groups">
+            <field name="name">Petty Cash Manager</field>
+            <field name="implied_ids" eval="[(4, ref('group_petty_cash_officer'))]"/>
+        </record>
+
+        <record id="group_petty_cash_accountant" model="res.groups">
+            <field name="name">Petty Cash Accountant</field>
+            <field name="implied_ids" eval="[(4, ref('group_petty_cash_officer'))]"/>
+        </record>
+
+        <record id="group_petty_cash_administrator" model="res.groups">
+            <field name="name">Petty Cash Administrator</field>
+            <field name="implied_ids" eval="[(4, ref('group_petty_cash_manager')), (4, ref('group_petty_cash_accountant'))]"/>
+        </record>
+
+    </data>
+</odoo>

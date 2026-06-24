@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="seq_petty_cash_fund" model="ir.sequence">
+            <field name="name">Petty Cash Fund</field>
+            <field name="code">petty.cash.fund</field>
+            <field name="prefix">PCF/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_petty_cash_voucher" model="ir.sequence">
+            <field name="name">Petty Cash Voucher</field>
+            <field name="code">petty.cash.voucher</field>
+            <field name="prefix">PCV/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_petty_cash_count" model="ir.sequence">
+            <field name="name">Petty Cash Count</field>
+            <field name="code">petty.cash.count</field>
+            <field name="prefix">PCC/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_petty_cash_fund_amount_change" model="ir.sequence">
+            <field name="name">Petty Cash Initial Amount Change Request</field>
+            <field name="code">petty.cash.fund.amount.change</field>
+            <field name="prefix">PCAC/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

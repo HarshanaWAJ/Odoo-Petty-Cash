@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            Default expense categories. expense_account_id is required on the
+            model but we cannot safely guess a chart-of-accounts account here
+            without knowing the installed fiscal localization, so these are
+            created without an account and a "Configuration Needed" activity
+            note is left for the administrator. They appear immediately in
+            Settings > Petty Cash > Expense Categories ready to be completed.
+        -->
+        <record id="petty_cash_type_office_supplies" model="petty.cash.type">
+            <field name="name">Office Supplies</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="petty_cash_type_transport" model="petty.cash.type">
+            <field name="name">Transport</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="petty_cash_type_refreshments" model="petty.cash.type">
+            <field name="name">Refreshments</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="petty_cash_type_maintenance" model="petty.cash.type">
+            <field name="name">Maintenance</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="petty_cash_type_miscellaneous" model="petty.cash.type">
+            <field name="name">Miscellaneous Expenses</field>
+            <field name="sequence">50</field>
+        </record>
+    </data>
+</odoo>

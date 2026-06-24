@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Petty Cash Voucher (single document print) -->
+    <record id="action_report_petty_cash_voucher" model="ir.actions.report">
+        <field name="name">Petty Cash Voucher</field>
+        <field name="model">petty.cash.voucher</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">petty_cash_book.report_petty_cash_voucher_document</field>
+        <field name="report_file">petty_cash_book.report_petty_cash_voucher_document</field>
+        <field name="print_report_name">'Petty Cash Voucher - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_petty_cash_voucher"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Petty Cash Ledger: chronological list of all transactions for a fund -->
+    <record id="action_report_petty_cash_ledger" model="ir.actions.report">
+        <field name="name">Petty Cash Ledger</field>
+        <field name="model">petty.cash.fund</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">petty_cash_book.report_petty_cash_ledger</field>
+        <field name="report_file">petty_cash_book.report_petty_cash_ledger</field>
+        <field name="print_report_name">'Petty Cash Ledger - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_petty_cash_fund"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Cash Book Report: opening/receipts/payments/closing summary, same data different layout -->
+    <record id="action_report_petty_cash_cash_book" model="ir.actions.report">
+        <field name="name">Cash Book Report</field>
+        <field name="model">petty.cash.fund</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">petty_cash_book.report_petty_cash_cash_book</field>
+        <field name="report_file">petty_cash_book.report_petty_cash_cash_book</field>
+        <field name="print_report_name">'Cash Book - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_petty_cash_fund"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Petty Cash Statement: Monthly / Yearly / Custom date range, downloadable
+         PDF. Triggered from the wizard (not bound to the fund's print menu,
+         since the date range must be chosen first). -->
+    <record id="action_report_petty_cash_statement" model="ir.actions.report">
+        <field name="name">Petty Cash Statement</field>
+        <field name="model">petty.cash.fund</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">petty_cash_book.report_petty_cash_statement</field>
+        <field name="report_file">petty_cash_book.report_petty_cash_statement</field>
+        <field name="print_report_name">'Petty Cash Statement - %s' % (object.name)</field>
+    </record>
+
+</odoo>

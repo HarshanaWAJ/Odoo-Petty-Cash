@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_petty_cash_fund_amount_change_wizard_form" model="ir.ui.view">
+        <field name="name">petty.cash.fund.amount.change.wizard.form</field>
+        <field name="model">petty.cash.fund.amount.change.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Request Amount Change">
+                <group>
+                    <field name="fund_id" readonly="1"/>
+                    <field name="requested_amount"/>
+                    <field name="reason"/>
+                </group>
+                <footer>
+                    <button string="Request Change" type="object"
+                            name="action_request_change" class="btn-primary"/>
+                    <button string="Cancel" class="btn-default"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

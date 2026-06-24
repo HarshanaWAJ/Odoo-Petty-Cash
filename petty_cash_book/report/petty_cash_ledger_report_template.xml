@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Petty Cash Ledger: Reimbursements and Expenses are always rendered
+         as two separate tables — never merged into one combined list. -->
+    <template id="report_petty_cash_ledger">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Petty Cash Ledger</h2>
+                        <div class="row mt-2">
+                            <div class="col-6">
+                                <strong>Fund:</strong> <span t-field="o.name"/> (<span t-field="o.code"/>)<br/>
+                                <strong>Custodian:</strong> <span t-field="o.custodian_id.name"/>
+                            </div>
+                            <div class="col-6 text-end">
+                                <strong>Initial Fund Amount:</strong>
+                                <span t-field="o.opening_balance" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/><br/>
+                                <strong>Closing Balance:</strong>
+                                <span t-field="o.closing_balance" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                            </div>
+                        </div>
+
+                        <t t-set="posted" t-value="o.voucher_ids.filtered(lambda v: v.state == 'posted')"/>
+                        <t t-set="receipts" t-value="posted.filtered(lambda v: v.voucher_type == 'replenishment').sorted('date')"/>
+                        <t t-set="payments" t-value="posted.filtered(lambda v: v.voucher_type == 'expense').sorted('date')"/>
+
+                        <!-- ===================== Section A: Reimbursements ===================== -->
+                        <h4 class="mt-4">Section A — Reimbursements / Receipts</h4>
+                        <table class="table table-sm table-bordered mt-2">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Voucher No.</th>
+                                    <th>Source Account</th>
+                                    <th>Description</th>
+                                    <th class="text-end">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="not receipts">
+                                    <tr><td colspan="5" class="text-muted">No reimbursements posted yet.</td></tr>
+                                </t>
+                                <t t-foreach="receipts" t-as="v">
+                                    <tr>
+                                        <td><span t-field="v.date"/></td>
+                                        <td><span t-field="v.name"/></td>
+                                        <td><span t-field="v.source_account_id.name"/></td>
+                                        <td><span t-field="v.description"/></td>
+                                        <td class="text-end">
+                                            <span t-field="v.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr class="table-active">
+                                    <td colspan="4"><strong>Total Reimbursements</strong></td>
+                                    <td class="text-end">
+                                        <strong>
+                                            <span t-esc="sum(receipts.mapped('amount'))" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- ===================== Section B: Expenses ===================== -->
+                        <h4 class="mt-4">Section B — Expense Payments</h4>
+                        <table class="table table-sm table-bordered mt-2">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Voucher No.</th>
+                                    <th>Category</th>
+                                    <th>Payee</th>
+                                    <th>Description</th>
+                                    <th class="text-end">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="not payments">
+                                    <tr><td colspan="6" class="text-muted">No expenses posted yet.</td></tr>
+                                </t>
+                                <t t-foreach="payments" t-as="v">
+                                    <tr>
+                                        <td><span t-field="v.date"/></td>
+                                        <td><span t-field="v.name"/></td>
+                                        <td><span t-field="v.petty_cash_type_id.name"/></td>
+                                        <td>
+                                            <span t-field="v.payee_partner_id.name"/>
+                                            <span t-field="v.payee_name"/>
+                                        </td>
+                                        <td><span t-field="v.description"/></td>
+                                        <td class="text-end">
+                                            <span t-field="v.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr class="table-active">
+                                    <td colspan="5"><strong>Total Expenses</strong></td>
+                                    <td class="text-end">
+                                        <strong>
+                                            <span t-esc="sum(payments.mapped('amount'))" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- ===================== Reconciliation summary ===================== -->
+                        <h4 class="mt-4">Reconciliation Summary</h4>
+                        <table class="table table-sm table-bordered" style="width: 60%;">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Initial Fund Amount (Opening Balance)</strong></td>
+                                    <td class="text-end"><span t-field="o.opening_balance" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Add: Total Reimbursements</strong></td>
+                                    <td class="text-end"><span t-esc="sum(receipts.mapped('amount'))" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Less: Total Expenses</strong></td>
+                                    <td class="text-end"><span t-esc="sum(payments.mapped('amount'))" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                                </tr>
+                                <tr class="table-active">
+                                    <td><strong>Closing Balance</strong></td>
+                                    <td class="text-end"><strong><span t-field="o.closing_balance" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

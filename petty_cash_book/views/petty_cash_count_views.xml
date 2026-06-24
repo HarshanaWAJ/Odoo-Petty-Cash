@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="petty_cash_count_view_list" model="ir.ui.view">
+        <field name="name">petty.cash.count.list</field>
+        <field name="model">petty.cash.count</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="variance_status=='shortage'" decoration-warning="variance_status=='overage'">
+                <field name="name"/>
+                <field name="fund_id"/>
+                <field name="count_date"/>
+                <field name="counted_by"/>
+                <field name="is_surprise_audit"/>
+                <field name="book_balance"/>
+                <field name="physical_amount"/>
+                <field name="variance"/>
+                <field name="variance_status" widget="badge"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="petty_cash_count_view_form" model="ir.ui.view">
+        <field name="name">petty.cash.count.form</field>
+        <field name="model">petty.cash.count</field>
+        <field name="arch" type="xml">
+            <form string="Petty Cash Count">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm Count"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            invisible="state != 'confirmed'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="fund_id"/>
+                            <field name="count_date"/>
+                            <field name="counted_by"/>
+                            <field name="is_surprise_audit"/>
+                        </group>
+                        <group>
+                            <field name="book_balance" readonly="1"/>
+                            <field name="physical_amount"/>
+                            <field name="variance" class="fw-bold"/>
+                            <field name="variance_status" widget="badge"/>
+                        </group>
+                    </group>
+                    <group string="Notes / Explanation">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_petty_cash_count" model="ir.actions.act_window">
+        <field name="name">Cash Count / Audit</field>
+        <field name="res_model">petty.cash.count</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Record a physical cash count
+            </p>
+            <p>
+                Use this for periodic reconciliations or surprise audits: enter the physical
+                cash counted and compare it against the book balance.
+            </p>
+        </field>
+    </record>
+
+</odoo>

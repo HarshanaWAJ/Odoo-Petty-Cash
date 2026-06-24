@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_petty_cash_voucher_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Petty Cash Voucher</h2>
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <strong>Voucher No.:</strong> <span t-field="o.name"/><br/>
+                                <strong>Date:</strong> <span t-field="o.date"/><br/>
+                                <strong>Type:</strong> <span t-field="o.voucher_type"/><br/>
+                                <strong>Fund:</strong> <span t-field="o.fund_id.name"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Payee/Vendor:</strong>
+                                <span t-field="o.payee_partner_id.name"/>
+                                <span t-field="o.payee_name"/><br/>
+                                <strong>Submitted By:</strong> <span t-field="o.employee_id.name"/><br/>
+                                <strong>Category:</strong> <span t-field="o.petty_cash_type_id.name"/><br/>
+                                <strong>Status:</strong> <span t-field="o.state"/>
+                            </div>
+                        </div>
+                        <table class="table table-sm table-bordered mt-4">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th class="text-end">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span t-field="o.description"/></td>
+                                    <td class="text-end">
+                                        <span t-field="o.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="row mt-5">
+                            <div class="col-4 text-center">
+                                <div style="border-top: 1px solid #000; margin-top: 40px;">Prepared / Submitted By</div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div style="border-top: 1px solid #000; margin-top: 40px;">Approved By</div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div style="border-top: 1px solid #000; margin-top: 40px;">Received By (Payee)</div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

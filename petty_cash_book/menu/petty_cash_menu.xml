@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Root Menu -->
+    <menuitem
+            id="menu_petty_cash_root"
+            name="Petty Cash"
+            sequence="50"
+            groups="petty_cash_book.group_petty_cash_officer"
+            web_icon="petty_cash_book,static/description/icon.png"
+    />
+
+    <!-- ============================ Transactions ============================
+         Expenses and Reimbursements each get their own menu item and are
+         never combined into a single "All Vouchers" list, per the module's
+         separation-of-records rule. -->
+    <menuitem
+            id="menu_petty_cash_transactions"
+            name="Transactions"
+            parent="menu_petty_cash_root"
+            sequence="10"/>
+
+    <menuitem
+            id="menu_petty_cash_voucher_expense"
+            name="Expense Vouchers"
+            parent="menu_petty_cash_transactions"
+            action="action_petty_cash_voucher_expense"
+            sequence="10"/>
+
+    <menuitem
+            id="menu_petty_cash_voucher_replenishment"
+            name="Reimbursements"
+            parent="menu_petty_cash_transactions"
+            action="action_petty_cash_voucher_replenishment"
+            sequence="20"/>
+
+    <menuitem
+            id="menu_petty_cash_replenish_wizard"
+            name="Replenish Cash (Quick)"
+            parent="menu_petty_cash_transactions"
+            action="action_petty_cash_replenish_wizard"
+            sequence="30"
+            groups="petty_cash_book.group_petty_cash_manager,petty_cash_book.group_petty_cash_accountant,petty_cash_book.group_petty_cash_administrator"/>
+
+    <menuitem
+            id="menu_petty_cash_amount_change"
+            name="Initial Amount Change Requests"
+            parent="menu_petty_cash_transactions"
+            action="action_petty_cash_fund_amount_change"
+            sequence="40"/>
+
+    <!-- ============================ Funds ============================ -->
+    <menuitem
+            id="menu_petty_cash_funds"
+            name="Petty Cash Funds"
+            parent="menu_petty_cash_root"
+            action="action_petty_cash_fund"
+            sequence="20"/>
+
+    <!-- ============================ Audit ============================ -->
+    <menuitem
+            id="menu_petty_cash_audit"
+            name="Cash Count / Audit"
+            parent="menu_petty_cash_root"
+            action="action_petty_cash_count"
+            sequence="30"
+            groups="petty_cash_book.group_petty_cash_manager,petty_cash_book.group_petty_cash_accountant,petty_cash_book.group_petty_cash_administrator"/>
+
+    <!-- ============================ Reporting ============================ -->
+    <menuitem
+            id="menu_petty_cash_reporting"
+            name="Reporting"
+            parent="menu_petty_cash_root"
+            sequence="80"
+            groups="petty_cash_book.group_petty_cash_manager,petty_cash_book.group_petty_cash_accountant,petty_cash_book.group_petty_cash_administrator"/>
+
+
+    <menuitem
+            id="menu_petty_cash_report_daily_expense"
+            name="Daily Expense Report"
+            parent="menu_petty_cash_reporting"
+            action="action_petty_cash_daily_expense"
+            sequence="10"/>
+
+    <menuitem
+            id="menu_petty_cash_report_daily_replenishment"
+            name="Daily Reimbursement Report"
+            parent="menu_petty_cash_reporting"
+            action="action_petty_cash_daily_replenishment"
+            sequence="15"/>
+
+    <menuitem
+            id="menu_petty_cash_report_expense_summary"
+            name="Expense Summary"
+            parent="menu_petty_cash_reporting"
+            action="action_petty_cash_expense_summary"
+            sequence="20"/>
+
+    <menuitem
+            id="menu_petty_cash_report_balance"
+            name="Cash Balance Report"
+            parent="menu_petty_cash_reporting"
+            action="action_petty_cash_balance_report"
+            sequence="30"/>
+
+    <menuitem
+            id="menu_petty_cash_report_custodian"
+            name="Custodian-wise Report"
+            parent="menu_petty_cash_reporting"
+            action="action_petty_cash_custodian_report"
+            sequence="40"/>
+
+    <!-- ============================ Configuration ============================ -->
+    <menuitem
+            id="menu_petty_cash_configuration"
+            name="Configuration"
+            parent="menu_petty_cash_root"
+            sequence="90"
+            groups="petty_cash_book.group_petty_cash_manager,petty_cash_book.group_petty_cash_administrator"/>
+
+    <!-- Petty Cash Types -->
+    <menuitem
+            id="menu_petty_cash_types"
+            name="Expense Categories"
+            parent="menu_petty_cash_configuration"
+            action="action_petty_cash_type"
+            sequence="10"/>
+</odoo>

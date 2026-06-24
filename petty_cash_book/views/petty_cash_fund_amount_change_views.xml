@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_petty_cash_fund_amount_change_tree" model="ir.ui.view">
+        <field name="name">petty.cash.fund.amount.change.list</field>
+        <field name="model">petty.cash.fund.amount.change</field>
+        <field name="arch" type="xml">
+            <list string="Amount Change Requests">
+                <field name="name"/>
+                <field name="fund_id"/>
+                <field name="requested_amount"/>
+                <field name="current_amount"/>
+                <field name="difference"/>
+                <field name="state" widget="badge" decoration-info="state=='draft'" decoration-success="state=='applied'" decoration-danger="state in ('rejected', 'cancelled')"/>
+                <field name="request_date"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_petty_cash_fund_amount_change_form" model="ir.ui.view">
+        <field name="name">petty.cash.fund.amount.change.form</field>
+        <field name="model">petty.cash.fund.amount.change</field>
+        <field name="arch" type="xml">
+            <form string="Amount Change Request">
+                <header>
+                    <button name="action_manager_approve" type="object"
+                            string="Manager Approval" invisible="state != 'draft'"
+                            class="btn-primary"/>
+                    <button name="action_finance_verify" type="object"
+                            string="Finance Verification" invisible="state != 'manager_approved'"
+                            class="btn-primary"/>
+                    <button name="action_apply" type="object"
+                            string="Apply" invisible="state != 'finance_verified'"
+                            class="btn-success"/>
+                    <button name="action_reject" type="object"
+                            string="Reject" invisible="state not in ('draft','manager_approved','finance_verified')"
+                            class="btn-danger"/>
+                    <button name="action_cancel" type="object"
+                            string="Cancel" invisible="state not in ('draft','manager_approved','finance_verified')"
+                            class="btn-default"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,manager_approved,finance_verified,applied,rejected,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="fund_id"/>
+                            <field name="request_date"/>
+                        </group>
+                        <group>
+                            <field name="current_amount" readonly="1"/>
+                            <field name="requested_amount"/>
+                            <field name="difference" readonly="1"/>
+                        </group>
+                    </group>
+                    <separator string="Approval Process"/>
+                    <group>
+                        <field name="manager_id" readonly="1"/>
+                        <field name="manager_date" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="finance_id" readonly="1"/>
+                        <field name="finance_date" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="applied_date" readonly="1"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="reason"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_petty_cash_fund_amount_change" model="ir.actions.act_window">
+        <field name="name">Amount Change Requests</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">petty.cash.fund.amount.change</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_create">
+                Click to create a new amount change request.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu items are defined in the main menu XML -->
+</odoo>
